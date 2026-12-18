@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #090d16;
+  --navy-900: #0d1320;
+  --leaf: #a6dc76;
+  --leaf-dim: #7bb85a;
+  --deep: #102d25;
+  --panel: #111827;
+  --panel-2: #0b1220;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --border-glass: rgba(255, 255, 255, 0.14);
+  --brand-green: #a6dc76;
+  --brand-green-dark: #7bb85a;
+  --brand-orange: #ea6a1b;
+}
+
+body {
+  font-family: var(--font-vazirmatn), Tahoma, sans-serif;
+  background-color: var(--navy-950);
+  color: var(--ink);
+}
+
+@layer components {
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at 18% 12%, rgba(166, 220, 118, 0.2), transparent 34%),
+      radial-gradient(ellipse at 87% 80%, rgba(75, 143, 111, 0.24), transparent 36%),
+      linear-gradient(125deg, #050508, #0b1220 62%, #090d16);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-soft {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .service-card-glass {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .service-card-glass:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+    border-color: rgba(166, 220, 118, 0.55);
+  }
+
+  .brand-chip-glass {
+    filter: grayscale(0.4);
+    opacity: 0.75;
+    transition: filter 0.2s ease, opacity 0.2s ease, border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .brand-chip-glass:hover,
+  .brand-chip-glass.is-active {
+    filter: none;
+    opacity: 1;
+    border-color: rgba(166, 220, 118, 0.5);
+    background: rgba(166, 220, 118, 0.12);
+  }
+}
+
+/* Simple page change — fade + light slide (no 3D) */
+@keyframes pageInNext {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pageInPrev {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-page-next {
+  animation: pageInNext 280ms ease-out both;
+}
+
+.animate-page-prev {
+  animation: pageInPrev 280ms ease-out both;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(166, 220, 118, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(166, 220, 118, 0.55);
+}
